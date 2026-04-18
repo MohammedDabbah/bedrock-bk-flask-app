@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMind | Christopher Nolan Movie Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <header class="hero">
+        <h1>🎬 MovieMind</h1>
+        <p class="subtitle">Ask anything about Christopher Nolan movies</p>
+    </header>
+
+    <main class="main-container">
+        <section class="card">
+            <h2>Movie Knowledge Assistant</h2>
+            <p class="description">
+                Explore plots, directors, actors, awards, themes, and more.
+                Type your question below and get a movie-based answer.
+            </p>
+
+            <form method="POST" action="/ask" class="question-form">
+                <label for="question">Your Question</label>
+                <textarea
+                    id="question"
+                    name="question"
+                    placeholder="Example: What is Inception about?"
+                    required
+                >{{ question if question else '' }}</textarea>
+
+                <button type="submit">Ask MovieMind</button>
+            </form>
+
+            {% if answer %}
+            <div class="answer-box">
+                <h3>Answer</h3>
+                <p>{{ answer }}</p>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="sample-questions">
+            <h3>Sample Questions</h3>
+            <ul>
+                <li>Who directed Interstellar?</li>
+                <li>What is the plot of Tenet?</li>
+                <li>Which actors starred in Oppenheimer?</li>
+                <li>What themes appear in The Dark Knight?</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Built with Flask • Designed for movie lovers 🍿</p>
+    </footer>
+</body>
+</html>
